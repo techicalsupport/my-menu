@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Royal Restaurant – Menu</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F6F4EF;--surface:#fff;--ink:#16203D;--muted:#5E6579;--line:#E3E0D6;--royal:#1B2A5C;--onroyal:#fff;--gold:#B8862B;--green:#2E8B4F;--red:#C23B3B;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0E1426;--surface:#171F3A;--ink:#EEF0F7;--muted:#9CA4BD;--line:#2A3558;--royal:#D9B25C;--onroyal:#16203D;--gold:#D9B25C;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0E1426;--surface:#171F3A;--ink:#EEF0F7;--muted:#9CA4BD;--line:#2A3558;--royal:#D9B25C;--onroyal:#16203D;--gold:#D9B25C;color-scheme:dark}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 56px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.45;padding-bottom:90px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+header{padding:28px 20px 18px;max-width:640px;margin:0 auto}
+h1{font-family:"Cormorant Garamond",Georgia,serif;font-size:2.6rem;line-height:1;margin:0;font-weight:700;letter-spacing:.01em}
+.sub{color:var(--muted);margin:6px 0 0;font-size:.95rem}
+.badge{display:inline-block;margin-top:14px;padding:6px 12px;border:1px solid var(--gold);color:var(--gold);border-radius:999px;font-weight:700;font-size:.85rem}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:10px 20px;max-width:640px;margin:0 auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:8px 14px;border-radius:999px;font:500 .9rem Manrope,sans-serif;cursor:pointer}
+.tab[aria-current="true"]{background:var(--royal);color:var(--onroyal);border-color:var(--royal)}
+main{max-width:640px;margin:0 auto;padding:0 20px}
+h2{font-family:"Cormorant Garamond",Georgia,serif;font-size:1.7rem;margin:28px 0 6px}
+.item{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--line)}
+.item:last-child{border-bottom:0}
+.info{min-width:0}
+.name{display:flex;gap:8px;align-items:center;font-weight:700}
+.dot{flex:none;width:14px;height:14px;border:2px solid var(--green);border-radius:3px;position:relative}
+.dot::after{content:"";position:absolute;inset:2px;border-radius:50%;background:var(--green)}
+.dot.nv{border-color:var(--red)}.dot.nv::after{background:var(--red)}
+.desc{color:var(--muted);font-size:.88rem;margin:3px 0 0}
+.price{margin-top:4px;font-weight:700}
+.act{flex:none;min-width:92px;text-align:right}
+.add{border:1.5px solid var(--royal);background:transparent;color:var(--royal);font:700 .9rem Manrope,sans-serif;padding:8px 22px;border-radius:8px;cursor:pointer}
+.step{display:inline-flex;align-items:center;background:var(--royal);color:var(--onroyal);border-radius:8px;overflow:hidden}
+.step button{border:0;background:transparent;color:inherit;font:700 1.1rem Manrope,sans-serif;width:34px;height:36px;cursor:pointer}
+.step span{min-width:22px;text-align:center;font-weight:700}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.bar{position:fixed;left:0;right:0;bottom:0;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));z-index:8;display:none}
+.bar.show{display:block}
+.bar button{display:flex;width:100%;max-width:608px;margin:0 auto;justify-content:space-between;align-items:center;border:0;background:var(--royal);color:var(--onroyal);padding:14px 18px;border-radius:12px;font:700 1rem Manrope,sans-serif;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.sheet{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.5);display:none;align-items:flex-end;justify-content:center}
+.sheet.open{display:flex}
+.panel{background:var(--bg);width:100%;max-width:640px;max-height:88%;overflow-y:auto;border-radius:18px 18px 0 0;padding:18px 20px calc(20px + env(safe-area-inset-bottom,0px))}
+.panel h2{margin:0 0 6px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.total{display:flex;justify-content:space-between;font-weight:700;font-size:1.1rem;padding:14px 0}
+label{display:block;font-weight:700;font-size:.9rem;margin-top:8px}
+input{width:100%;margin-top:6px;padding:11px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font:500 1rem Manrope,sans-serif}
+.wa{display:block;text-align:center;background:#1FA855;color:#fff;text-decoration:none;font-weight:700;padding:14px;border-radius:12px;margin-top:14px}
+.wa[aria-disabled="true"]{opacity:.5;pointer-events:none}
+.close{float:right;border:0;background:transparent;color:var(--muted);font:700 .95rem Manrope,sans-serif;cursor:pointer;padding:6px}
+.empty{color:var(--muted);padding:18px 0}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Royal Restaurant</h1>
+  <p class="sub">Tap ADD on what you like, then send your order on WhatsApp.</p>
+  <span class="badge" id="tableBadge" hidden></span>
+</header>
+<nav><div class="tabs" id="tabs"></div></nav>
+<main id="menu"></main>
+
+<div class="bar" id="bar"><button id="openCart"><span id="barCount"></span><span id="barTotal"></span></button></div>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Your order">
+  <div class="panel">
+    <button class="close" id="closeCart">Close</button>
+    <h2>Your order</h2>
+    <div id="lines"></div>
+    <div class="total"><span>Total</span><span id="sheetTotal"></span></div>
+    <label for="tbl">Table number</label>
+    <input id="tbl" inputmode="numeric" maxlength="3" placeholder="e.g. 5">
+    <label for="note">Note for the kitchen (optional)</label>
+    <input id="note" maxlength="120" placeholder="Less spicy, no onion…">
+    <a class="wa" id="wa" href="#" target="_blank" rel="noopener">Order on WhatsApp</a>
+  </div>
+</div>
+
+<script>
+var WHATSAPP = "917359945506";
+var RESTAURANT = "Royal Restaurant";
+var MENU = [
+ {c:"Starters",i:[
+  ["Paneer Tikka","Charred cottage cheese, mint chutney",240,1],
+  ["Hara Bhara Kebab","Spinach and green pea patties",200,1],
+  ["Veg Manchurian","Crisp vegetable balls, tangy gravy",190,1],
+  ["Chicken Tikka","Tandoor-grilled, smoky marinade",280,0]]},
+ {c:"Main course",i:[
+  ["Shahi Paneer","Creamy cashew and tomato gravy",260,1],
+  ["Dal Makhani","Slow-cooked black lentils, butter",220,1],
+  ["Kadai Vegetable","Seasonal vegetables, kadai masala",230,1],
+  ["Butter Chicken","Tomato-butter gravy, tender chicken",320,0]]},
+ {c:"Breads & rice",i:[
+  ["Butter Naan","Soft tandoor bread",50,1],
+  ["Tandoori Roti","Whole wheat, clay oven",30,1],
+  ["Jeera Rice","Basmati tempered with cumin",140,1],
+  ["Veg Biryani","Dum-cooked, served with raita",240,1]]},
+ {c:"Desserts",i:[
+  ["Gulab Jamun","Two pieces, warm syrup",90,1],
+  ["Rasmalai","Soft cheese discs in saffron milk",120,1],
+  ["Sizzling Brownie","Vanilla ice cream, chocolate sauce",190,1]]},
+ {c:"Drinks",i:[
+  ["Masala Chaas","Spiced buttermilk",50,1],
+  ["Fresh Lime Soda","Sweet, salted or mixed",70,1],
+  ["Cold Coffee","Thick, with ice cream",120,1]]}
+];
+var cart = {}; /* id -> qty */
+var items = [];
+MENU.forEach(function(g,gi){g.i.forEach(function(x,xi){items.push({id:gi+"-"+xi,n:x[0],d:x[1],p:x[2],v:x[3],g:gi});});});
+var $ = function(id){return document.getElementById(id);};
+var rupee = function(n){return "₹"+n;};
+
+function render(){
+  var html="", tabs="";
+  MENU.forEach(function(g,gi){
+    tabs += '<button class="tab" data-g="'+gi+'">'+g.c+'</button>';
+    html += '<section id="cat-'+gi+'"><h2>'+g.c+'</h2>';
+    items.filter(function(x){return x.g===gi;}).forEach(function(x){
+      html += '<div class="item"><div class="info"><div class="name"><span class="dot'+(x.v?'':' nv')+'" title="'+(x.v?'Veg':'Non-veg')+'"></span>'+x.n+'</div><p class="desc">'+x.d+'</p><div class="price">'+rupee(x.p)+'</div></div><div class="act" id="act-'+x.id+'"></div></div>';
+    });
+    html += '</section>';
+  });
+  $("menu").innerHTML = html; $("tabs").innerHTML = tabs;
+  items.forEach(function(x){drawAct(x.id);});
+  var t = document.querySelectorAll(".tab");
+  for(var k=0;k<t.length;k++){t[k].onclick=(function(b){return function(){
+    var el=$("cat-"+b.getAttribute("data-g")); if(el) el.scrollIntoView({behavior:"smooth"});};})(t[k]);}
+}
+function drawAct(id){
+  var q = cart[id]||0, el=$("act-"+id); if(!el) return;
+  el.innerHTML = q ? '<div class="step"><button data-d="-1" data-id="'+id+'" aria-label="Remove one">−</button><span>'+q+'</span><button data-d="1" data-id="'+id+'" aria-label="Add one">+</button></div>'
+                   : '<button class="add" data-d="1" data-id="'+id+'">ADD</button>';
+}
+function change(id,d){
+  var q=(cart[id]||0)+d; if(q<=0) delete cart[id]; else cart[id]=q;
+  drawAct(id); update();
+}
+function totals(){
+  var n=0,s=0; items.forEach(function(x){var q=cart[x.id]||0; n+=q; s+=q*x.p;}); return {n:n,s:s};
+}
+function update(){
+  var t=totals();
+  $("bar").className = "bar"+(t.n?" show":"");
+  $("barCount").textContent = t.n+(t.n===1?" item":" items");
+  $("barTotal").textContent = "View order · "+rupee(t.s);
+  drawSheet();
+}
+function drawSheet(){
+  var t=totals(), h="";
+  items.forEach(function(x){var q=cart[x.id]; if(!q) return;
+    h += '<div class="row"><div>'+x.n+'<div class="desc">'+rupee(x.p)+' each</div></div><div class="step"><button data-d="-1" data-id="'+x.id+'" aria-label="Remove one">−</button><span>'+q+'</span><button data-d="1" data-id="'+x.id+'" aria-label="Add one">+</button></div></div>';});
+  $("lines").innerHTML = h || '<p class="empty">Your order is empty. Close this and tap ADD on any dish.</p>';
+  $("sheetTotal").textContent = rupee(t.s);
+  var tbl = $("tbl").value.trim(), note=$("note").value.trim();
+  var msg = "*New order – "+RESTAURANT+"*\n"+(tbl?"Table: "+tbl+"\n":"")+"\n";
+  items.forEach(function(x){var q=cart[x.id]; if(q) msg += q+" x "+x.n+" – "+rupee(q*x.p)+"\n";});
+  msg += "\n*Total: "+rupee(t.s)+"*"+(note?"\nNote: "+note:"");
+  var a=$("wa");
+  a.href = "https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(msg);
+  a.setAttribute("aria-disabled", t.n? "false":"true");
+}
+function readTable(){
+  var m = /^#table-(\d{1,3})$/.exec(location.hash||"");
+  var b=$("tableBadge");
+  if(m){ $("tbl").value=m[1]; b.textContent="Table "+m[1]; b.hidden=false; }
+  else { b.hidden=true; }
+  drawSheet();
+}
+document.addEventListener("click",function(e){
+  var b=e.target.closest("[data-id]"); if(b) change(b.getAttribute("data-id"),parseInt(b.getAttribute("data-d"),10));
+});
+$("openCart").onclick=function(){$("sheet").className="sheet open"; drawSheet();};
+$("closeCart").onclick=function(){$("sheet").className="sheet";};
+$("sheet").onclick=function(e){if(e.target===this) this.className="sheet";};
+$("tbl").oninput=drawSheet; $("note").oninput=drawSheet;
+window.addEventListener("hashchange",readTable);
+render(); readTable(); update();
+</script>
+</body>
+</html>
